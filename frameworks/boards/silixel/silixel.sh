@@ -39,7 +39,7 @@ yosys -s $BOARD_DIR/synth_bram.yosys
 
 # silixel --blif build.blif --silice --cycles 4000000
 
-silixel-silice --blif build.blif
+silixel-silice --blif build.blif --web
 
 echo "===================================="
 echo "Visualize the simulation trace with:"

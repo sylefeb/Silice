@@ -14,6 +14,7 @@
         {"set"    : "oled", "define" : "OLED=1"},
         {"set"    : "sdcard", "define" : "SDCARD=1"},
         {"set"    : "buttons","define" : "BUTTONS=1"},
+        {"set"    : "audio",  "define" : "AUDIO=1"},
         {"set"    : "uart", "define" : "UART=1"}
       ],
       "builders": [

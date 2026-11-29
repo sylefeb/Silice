@@ -99,6 +99,11 @@ $$if BUTTONS then
 $$pin.btns       = 4
 $$end
 
+$$if AUDIO then
+$$pin.audio_l    = 4
+$$pin.audio_r    = 4
+$$end
+
 // silixel_oddr: double data rate output
 //   D0, D1 are captured on C posedge
 //   Q outputs D0 on C high, D1 on C low
