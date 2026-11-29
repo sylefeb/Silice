@@ -7,7 +7,12 @@
 
 #define OLED_CMD   (1<< 9)
 #define OLED_DTA   (1<<10)
-#define DELAY      (1<<18)
+
+#ifdef SILIXEL
+#  define DELAY      16
+#else
+#  define DELAY      (1<<18)
+#endif
 
 #define OLED_666 0
 #define OLED_565 1

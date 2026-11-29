@@ -1,6 +1,8 @@
 FIRMWARE ?= step0_leds
 BOARD ?= ulx3s
 
+export BOARD
+
 step0: step0.si
 	make -C firmware $(FIRMWARE)
 ifeq ($(BOARD),verilator)
