@@ -1,12 +1,7 @@
 #!/bin/bash
 echo "--------------------------------------------------------------------"
-echo "This script installs all necessary python packages"
+echo "This script installs all necessary python packages locally"
 echo "Requirements: python and pip"
-echo ""
-echo "You may run into the error externally-managed-environment, in which"
-echo "case you can create a venv for local package installation."
-echo " https://docs.python.org/3/library/venv.html "
-# e.g. https://stackoverflow.com/questions/75602063/pip-install-r-requirements-txt-is-failing-this-environment-is-externally-mana
 echo ""
 echo "Please refer to the script source code to see the list of packages"
 echo "--------------------------------------------------------------------"
@@ -19,10 +14,51 @@ then
 	exit
 fi
 
-pip install yowasp-yosys
-pip install yowasp-nextpnr-ice40
-pip install yowasp-nextpnr-ecp5
-pip install yowasp-nextpnr-himbaechel-gowin
-pip install yowasp-nextpnr-himbaechel-gatemate
-pip install yowasp-silice
-pip install yowasp-silixel
+# -------------- python environment -------------------------
+mkdir -p "$HOME"/.local/share/silice/
+cp tools/setup-python-env.sh "$HOME"/.local/share/silice/
+chmod 755 "$HOME"/.local/share/silice/setup-python-env.sh
+cp tools/requirements.txt "$HOME"/.local/share/silice/
+cp -R tools/yowasp "$HOME"/.local/share/silice/
+echo 'silice' >> "$HOME"/.local/share/silice/yowasp/wrappers.txt
+cd "$HOME"/.local/share/silice/yowasp ; ./generate_wrappers.sh  "$HOME"/.local/share/silice/ ; rm generate_wrappers.sh wrappers.txt ; cd -
+
+# -------------- activate python environment -------------------------
+VENV_DIR="$HOME/.local/share/silice/.venv"
+SETUP_SCRIPT="$HOME/.local/share/silice/"
+cd "$HOME"/.local/share/silice ; ./setup-python-env.sh ; cd -
+
+# -------------- install yowasp packages -----------------------------
+$VENV_DIR/bin/pip install "yowasp-yosys<=0.69"
+$VENV_DIR/bin/pip install yowasp-nextpnr-ice40
+$VENV_DIR/bin/pip install yowasp-nextpnr-ecp5
+$VENV_DIR/bin/pip install yowasp-nextpnr-himbaechel-gowin
+$VENV_DIR/bin/pip install yowasp-nextpnr-himbaechel-gatemate
+$VENV_DIR/bin/pip install requests
+$VENV_DIR/bin/pip install yowasp-silice
+$VENV_DIR/bin/pip install yowasp-silixel
+
+# -------------- produce a python script for openFPGAloader  ---------------------------
+cat << 'EOF' > ~/.local/share/silice/yowasp/openFPGALoader
+#!/bin/python3
+import yowasp_silice
+import sys
+yowasp_silice.serve_openFPGALoader(sys.argv[1],sys.argv[2])
+EOF
+chmod +x ~/.local/share/silice/yowasp/openFPGALoader
+
+# -------------- silice tool chain ---------------------------
+mkdir -p "$HOME"/.local/share/silice/bin
+cp bin/silice-make.sh "$HOME"/.local/share/silice/bin/
+cp bin/silice-make.py "$HOME"/.local/share/silice/bin/
+cp bin/report-cycles.py "$HOME"/.local/share/silice/bin/
+
+# -------------- silice framework ---------------------------
+cp -R projects ~/.local/share/silice/
+cp -R frameworks ~/.local/share/silice/
+mkdir -p ~/.local/share/silice/src/libs
+cp -R src/libs/LibSL-small ~/.local/share/silice/src/libs
+
+# -------------- paths  ---------------------------
+echo 'export PATH=$PATH:~/.local/share/silice/yowasp/' >> ~/.bashrc
+echo 'export PATH=$PATH:~/.local/share/silice/bin/' >> ~/.bashrc

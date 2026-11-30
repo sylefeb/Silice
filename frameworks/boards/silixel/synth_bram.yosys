@@ -61,7 +61,7 @@ opt -fast -full -nodffe -nosdff
 opt -full -nodffe -nosdff
 techmap
 opt -fast -nodffe -nosdff
-abc -fast -lut 4
+abc -lut 4
 opt -fast -nodffe -nosdff
 
 hierarchy -check

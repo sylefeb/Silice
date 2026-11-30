@@ -5,8 +5,11 @@ set -euo pipefail
 # listed in the wrappers.txt file.
 
 # Paths
+SILICE_SHARE_DIR="${1:-/usr/local/share/silice}"
+SILICE_SHARE_DIR="${SILICE_SHARE_DIR%/}"
+
 VENV_DIR="$HOME/.local/share/silice/.venv"
-SETUP_SCRIPT="/usr/local/share/silice/setup-python-env.sh"
+SETUP_SCRIPT="$SILICE_SHARE_DIR/setup-python-env.sh"
 OUTDIR="$(cd "$(dirname "$0")" && pwd)"
 
 # List of wrapper names, one per line
