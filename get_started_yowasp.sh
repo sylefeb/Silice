@@ -40,10 +40,12 @@ $VENV_DIR/bin/pip install yowasp-silice
 $VENV_DIR/bin/pip install yowasp-silixel
 
 # -------------- produce a python script for openFPGAloader  ---------------------------
-cat << 'EOF' > ~/.local/share/silice/yowasp/openFPGALoader
-#!~/.local/share/silice/.venv/bin/python3
+cat << EOF > ~/.local/share/silice/yowasp/openFPGALoader
+#!$HOME/.local/share/silice/.venv/bin/python3
 import yowasp_silice
 import sys
+if len(sys.argv) < 3:
+  sys.exit("Error: <board> <bitstream file> is expected")
 yowasp_silice.serve_openFPGALoader(sys.argv[1],sys.argv[2])
 EOF
 chmod +x ~/.local/share/silice/yowasp/openFPGALoader
@@ -53,6 +55,9 @@ mkdir -p "$HOME"/.local/share/silice/bin
 cp bin/silice-make.sh "$HOME"/.local/share/silice/bin/
 cp bin/silice-make.py "$HOME"/.local/share/silice/bin/
 cp bin/report-cycles.py "$HOME"/.local/share/silice/bin/
+chmod +x "$HOME"/.local/share/silice/bin/silice-make.sh
+chmod +x "$HOME"/.local/share/silice/bin/silice-make.py
+chmod +x "$HOME"/.local/share/silice/bin/report-cycles.py
 
 # -------------- silice framework ---------------------------
 cp -R projects ~/.local/share/silice/
