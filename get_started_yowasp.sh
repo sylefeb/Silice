@@ -44,9 +44,9 @@ cat << EOF > ~/.local/share/silice/yowasp/openFPGALoader
 #!$HOME/.local/share/silice/.venv/bin/python3
 import yowasp_silice
 import sys
-if len(sys.argv) < 3:
-  sys.exit("Error: <board> <bitstream file> is expected")
-yowasp_silice.serve_openFPGALoader(sys.argv[1],sys.argv[2])
+if len(sys.argv) < 4:
+  sys.exit("Error: -b <board> <bitstream file> is expected")
+yowasp_silice.serve_openFPGALoader(sys.argv[2],sys.argv[3])
 EOF
 chmod +x ~/.local/share/silice/yowasp/openFPGALoader
 
