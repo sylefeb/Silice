@@ -21,6 +21,7 @@ chmod 755 "$HOME"/.local/share/silice/setup-python-env.sh
 cp tools/requirements.txt "$HOME"/.local/share/silice/
 cp -R tools/yowasp "$HOME"/.local/share/silice/
 echo 'silice' >> "$HOME"/.local/share/silice/yowasp/wrappers.txt
+chmod +x "$HOME"/.local/share/silice/yowasp/generate_wrappers.sh
 cd "$HOME"/.local/share/silice/yowasp ; ./generate_wrappers.sh  "$HOME"/.local/share/silice/ ; rm generate_wrappers.sh wrappers.txt ; cd -
 
 # -------------- activate python environment -------------------------
@@ -40,7 +41,7 @@ $VENV_DIR/bin/pip install yowasp-silixel
 
 # -------------- produce a python script for openFPGAloader  ---------------------------
 cat << 'EOF' > ~/.local/share/silice/yowasp/openFPGALoader
-#!/bin/python3
+#!~/.local/share/silice/.venv/bin/python3
 import yowasp_silice
 import sys
 yowasp_silice.serve_openFPGALoader(sys.argv[1],sys.argv[2])
