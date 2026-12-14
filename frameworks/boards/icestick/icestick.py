@@ -36,4 +36,4 @@ yowasp_nextpnr_ice40.run_icepack(['build.asc','build.bin'])
 print("---")
 print("Bitstream produced in " + os.getenv("BUILD_DIR","") + "/build.bin.")
 
-yowasp_silice.serve_openFPGALoader('ice40_generic',"build.bin")
+yowasp_silice.serve_openFPGALoader(['-b', 'ice40_generic', 'build.bin'])

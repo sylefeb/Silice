@@ -36,4 +36,4 @@ yowasp_nextpnr_ecp5.run_ecppack(['--compress','--svf-rowsize','100000','--svf','
 print("---")
 print("Bitstream produced in " + os.getenv("BUILD_DIR","") + "/build.bit.")
 
-yowasp_silice.serve_openFPGALoader('ulx3s',"build.bit")
+yowasp_silice.serve_openFPGALoader(['-b', 'ulx3s','build.bin'])
