@@ -14,10 +14,6 @@
 
 void main()
 {
-  int inc_per_cycle = (1<<24) / 56818;
-  //                            ^ num cycles for 440 Hz
-  *SNDGEN = (inc_per_cycle << 8) | 255;
-  /*
   int i=0;
   // get current cycle
   unsigned int last_tm = rdcycle();
@@ -42,5 +38,4 @@ void main()
       last_tm = rdcycle();
     }
   }
-  */
 }

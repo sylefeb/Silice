@@ -33,6 +33,11 @@ Install usbipd-win. share and attach the peripheral following the instructions b
 
 openFPGALoader should now work, try `openFPGALoader --scan-usb`
 
+## RISC-V toolchain
+
+Alternatives to package distributions:
+- https://github.com/xpack-dev-tools/riscv-none-elf-gcc-xpack
+
 ## Board-specific
 
 ### Gatemate evaluation board
